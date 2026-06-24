@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pak SIM Data</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f5fff5;
+}
+
+header{
+background:#0f9d58;
+color:white;
+padding:20px;
+text-align:center;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+.hero{
+text-align:center;
+padding:50px 20px;
+}
+
+.hero h1{
+color:#0f9d58;
+font-size:40px;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:18px;
+color:#555;
+}
+
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:white;
+width:300px;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card i{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.whatsapp{
+color:#25D366;
+}
+
+.telegram{
+color:#0088cc;
+}
+
+.btn{
+display:inline-block;
+margin-top:15px;
+padding:12px 25px;
+background:#0f9d58;
+color:white;
+text-decoration:none;
+border-radius:30px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#0b7a43;
+}
+
+.footer{
+background:#0f9d58;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:40px;
+}
+
+/* Popup */
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.popup-content{
+background:white;
+padding:30px;
+width:90%;
+max-width:400px;
+border-radius:15px;
+text-align:center;
+animation:show .4s ease;
+}
+
+@keyframes show{
+from{
+transform:scale(0.8);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.close{
+background:red;
+margin-top:10px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h2>Pak SIM Data System</h2>
+</header>
+
+<section class="hero">
+<h1>Welcome</h1>
+<p>Pakistan SIM Data Information Platform</p>
+</section>
+
+<div class="cards">
+
+<div class="card">
+<i class="fab fa-whatsapp whatsapp"></i>
+<h3>WhatsApp Channel</h3>
+<a href="https://whatsapp.com/channel/YOUR_CHANNEL_LINK" target="_blank" class="btn">
+Join Channel
+</a>
+</div>
+
+<div class="card">
+<i class="fab fa-telegram telegram"></i>
+<h3>Telegram Channel</h3>
+<a href="https://t.me/YOUR_TELEGRAM" target="_blank" class="btn">
+Join Telegram
+</a>
+</div>
+
+<div class="card">
+<i class="fab fa-whatsapp whatsapp"></i>
+<h3>WhatsApp Group</h3>
+<a href="https://chat.whatsapp.com/KQI52XIdivy24vb8uXcNfF?mlu=0&s=cl&p=a" target="_blank" class="btn">
+Join Group
+</a>
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Pak SIM Data
+</div>
+
+<!-- Popup -->
+
+<div class="popup" id="popup">
+<div class="popup-content">
+
+<h2>Join Our Community</h2>
+
+<p style="margin-top:10px;">
+Join WhatsApp & Telegram for updates
+</p>
+
+<a href="https://whatsapp.com/channel/0029Vb7TNxcEawdk9h8EQa0Y"
+target="_blank"
+class="btn">
+WhatsApp Channel
+</a>
+
+<br><br>
+
+<a href="https://t.me/H44X_TRICKS"
+target="_blank"
+class="btn">
+Telegram Channel
+</a>
+
+<br>
+
+<button class="btn close" onclick="closePopup()">
+Close
+</button>
+
+</div>
+</div>
+
+<script>
+
+if(localStorage.getItem("popupShown")){
+document.getElementById("popup").style.display="none";
+}else{
+localStorage.setItem("popupShown","yes");
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+  </html>
