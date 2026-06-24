@@ -1,0 +1,166 @@
+from flask import Flask, render_template_string, request, jsonify, redirect, session, url_for
+import requests
+
+app = Flask(__name__)
+app.secret_key = "H44X_TRICKS_SECRET_KEY_123"  # Session encryption management key
+
+# ==========================================
+# ⚙️ SETTINGS & CONFIGURATION
+# ==========================================
+OWNER_NAME = "H44X TRICKS"
+
+# Social Media Links (Auto-loaded into dashboard & entry pop-up)
+WHATSAPP_GROUP = "https://chat.whatsapp.com/KQI52XIdivy24vb8uXcNfF?mlu=0&s=cl&p=a"
+WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029Vb7TNxcEawdk9h8EQa0Y"
+TELEGRAM_CHANNEL = "https://t.me"
+TELEGRAM_GROUP = "https://t.me"
+
+# ==========================================
+# 🌐 WEBSITE ROUTES
+# ==========================================
+
+# 1. Main Direct Dashboard (No bot token logic needed)
+@app.route('/')
+def home():
+    return render_template_string(HTML_DASHBOARD_PAGE)
+
+# 2. Handle SIM Data API Search
+@app.route('/search_sim', methods=['POST'])
+def search_sim():
+    query_input = request.form.get('query_input', '').strip()
+    
+    if not query_input:
+        return jsonify({"status": "error", "message": "⚠️ Input khali nahi chora ja sakta!"})
+
+    # ===================================================
+    # 🚨 API INTEGRATION SECTION (Baad mein yahan edit karein)
+    # ===================================================
+    try:
+        # ---- Yahan apni Real SIM Data API integrate karein ----
+        # api_url = f"https://your-api-link.com{query_input}"
+        # response = requests.get(api_url).json()
+        
+        # DEMO RESULT (Jab real API lagayein ge toh ye template response dynamic keys se badal dena)
+        api_data = {
+            "query": query_input,
+            "name": "Ali Khan (Demo Result)",
+            "cnic": "42101-XXXXXXX-X",
+            "address": "House 123, Street 4, Karachi, Pakistan",
+            "network": "Jazz / Telenor / Zong / Ufone"
+        }
+        
+        return jsonify({"status": "success", "data": api_data})
+        
+    except Exception as e:
+        return jsonify({"status": "error", "message": f"❌ API Error: {str(e)}"})
+
+
+# ==========================================
+# 🎨 UI / HTML TEMPLATES (Embedded Premium Green Theme)
+# ==========================================
+
+HTML_DASHBOARD_PAGE = f"""
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{OWNER_NAME} | SIM Data Finder</title>
+    <script src="https://tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        body {{
+            background-color: #0b1329;
+        }}
+        .green-glow {{
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }}
+        .btn-green {{
+            background: linear-gradient(135deg, #10b981, #047857);
+        }}
+        .btn-green:hover {{
+            background: linear-gradient(135deg, #059669, #065f46);
+        }}
+    </style>
+</head>
+<body class="text-white min-h-screen font-sans">
+
+    <!-- 🟢 TOP NAVIGATION BAR -->
+    <nav class="bg-slate-900 p-4 border-b border-emerald-800/40 flex justify-between items-center px-6 shadow-md">
+        <h1 class="text-xl font-black tracking-wider text-emerald-400 flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-emerald-500"></i> {OWNER_NAME} <span class="text-xs font-normal bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-800">PRO</span>
+        </h1>
+        <button onclick="openLinksModal()" class="bg-slate-800 hover:bg-slate-700 border border-emerald-700/30 text-emerald-400 text-xs font-bold px-4 py-2 rounded-xl transition duration-200 flex items-center gap-1">
+            <i class="fa-solid fa-share-nodes"></i> Our Socials
+        </button>
+    </nav>
+
+    <div class="max-w-4xl mx-auto mt-8 p-4">
+        
+        <!-- 🟢 HEADER TITLE BOARD -->
+        <div class="text-center mb-8 bg-slate-900/60 p-6 rounded-2xl border border-emerald-900/30">
+            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200 mb-2">✨ Pakistan SIM Data Tracker ✨</h2>
+            <p class="text-slate-400 text-sm">Secure live logs database verification engine dashboard.</p>
+        </div>
+
+        <!-- 🟢 CORE QUICK SOCIAL LINKS GRID -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+            <a href="{WHATSAPP_GROUP}" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 p-3 text-center rounded-xl font-bold text-xs transition shadow-md flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp Group
+            </a>
+            <a href="{WHATSAPP_CHANNEL}" target="_blank" class="bg-green-600 hover:bg-green-700 p-3 text-center rounded-xl font-bold text-xs transition shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-circle-nodes text-base"></i> WhatsApp Channel
+            </a>
+            <a href="{TELEGRAM_CHANNEL}" target="_blank" class="bg-teal-600 hover:bg-teal-700 p-3 text-center rounded-xl font-bold text-xs transition shadow-md flex items-center justify-center gap-2">
+                <i class="fa-brands fa-telegram text-base"></i> Telegram Channel
+            </a>
+            <a href="{TELEGRAM_GROUP}" target="_blank" class="bg-cyan-600 hover:bg-cyan-700 p-3 text-center rounded-xl font-bold text-xs transition shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-users text-base"></i> Telegram Group
+            </a>
+        </div>
+
+        <!-- 🟢 SEARCH ENGINE INTERFACE CONTAINER -->
+        <div class="bg-slate-900/80 p-6 rounded-2xl border border-emerald-800/30 shadow-xl mb-6 green-glow">
+            <h3 class="text-base font-bold mb-4 flex items-center gap-2 text-emerald-400">
+                <i class="fa-solid fa-magnifying-glass"></i> Live Database Retrieval Query
+            </h3>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" id="query_input" placeholder="Mobile Number (03XXXXXXXXX) ya CNIC bina dashes ke likhein..." class="flex-1 p-4 rounded-xl bg-slate-950 border border-slate-800 focus:outline-none focus:border-emerald-500 text-white font-mono text-lg transition">
+                <button onclick="performSearch()" class="btn-green px-8 py-4 font-black rounded-xl transition text-lg shadow-lg flex items-center justify-center gap-2">
+                    Fetch Data <i class="fa-solid fa-bolt text-yellow-300"></i>
+                </button>
+            </div>
+            
+            <!-- ⌛ LOADING APP INDICATOR STATUS -->
+            <div id="loading" class="mt-5 text-center font-bold text-emerald-400 hidden animate-pulse">
+                <i class="fa-solid fa-circle-notch animate-spin me-1"></i> Searching secure logs database... please wait ⏳
+            </div>
+        </div>
+
+        <!-- 🟢 SECURE RESPONSE RESULT OUTPUT BOX DISPLAY -->
+        <div id="result_box" class="bg-slate-900/90 p-6 rounded-2xl border-2 border-emerald-500 shadow-2xl hidden transition duration-300">
+            <h3 class="text-md font-black text-emerald-400 border-b border-emerald-900/50 pb-3 mb-4 flex items-center gap-2 tracking-wider">
+                <i class="fa-solid fa-square-check text-xl"></i> DATABASE RECORD RECOVERED SUCCESSFULLY
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-semibold">
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/60"><span class="text-slate-500 block text-xs uppercase mb-1">Target Identity Query</span><p id="res_query" class="text-yellow-400 font-mono text-lg"></p></div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/60"><span class="text-slate-500 block text-xs uppercase mb-1">Full Citizen Name</span><p id="res_name" class="text-slate-200 text-lg"></p></div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/60"><span class="text-slate-500 block text-xs uppercase mb-1">CNIC / Identity Card Number</span><p id="res_cnic" class="text-slate-200 font-mono text-lg"></p></div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/60"><span class="text-slate-500 block text-xs uppercase mb-1">Current Registered Operator Network</span><p id="res_network" class="text-emerald-400 font-bold text-lg"></p></div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/60 md:col-span-2"><span class="text-slate-500 block text-xs uppercase mb-1">Permanent Residential Home Address</span><p id="res_address" class="text-slate-300 text-md"></p></div>
+            </div>
+            <div class="flex justify-between items-center mt-5 pt-3 border-t border-slate-800/40 text-xs text-slate-500">
+                <span>Verification State: <strong class="text-emerald-400">Active ✅</strong></span>
+                <span>Powered by: {OWNER_NAME} 👑</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🟢 OFFICIAL PLATFORMS ENTRY INTERACTIVE POP-UP MODAL BOX -->
+    <div id="linksModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="bg-slate-900 border-2 border-emerald-500 max-w-md w-full rounded-2xl p-6 shadow-2xl transform scale-95 transition-transform duration-300 text-center relative green-glow">
+            
+            <div class="w-16 h-16 bg-emerald-950/80 text-emerald-400 border border-emerald-800 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl shadow-inner shadow-emerald-500/20">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+
